@@ -1,0 +1,4 @@
+requests>=2.31.0
+beautifulsoup4>=4.12.2
+markdownify>=0.13.1
+urllib3<2
