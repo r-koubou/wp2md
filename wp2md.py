@@ -34,7 +34,7 @@ class WPMarkdownConverter(MarkdownConverter):
 		options.setdefault("bullets", "-")
 		super().__init__(**options)
 
-	def convert_pre(self, el, text, convert_as_inline):
+	def convert_pre(self, el, text, convert_as_inline=False, parent_tags=None, **kwargs):
 		# Handle <pre><code class="language-...">...</code></pre>
 		code = el.find("code") if hasattr(el, "find") else None
 		language = ""
@@ -52,7 +52,7 @@ class WPMarkdownConverter(MarkdownConverter):
 		code_text = code_text.rstrip("\n")
 		return f"\n```{language}\n{code_text}\n```\n"
 
-	def convert_code(self, el, text, convert_as_inline):
+	def convert_code(self, el, text, convert_as_inline=False, parent_tags=None, **kwargs):
 		# Inline code (avoid turning block code into inline)
 		if el.parent and getattr(el.parent, "name", None) == "pre":
 			return text
